@@ -1,15 +1,21 @@
 
---a
+--1
 with direct as (
 select name,count(e1.id) as count from employee e1
 join employee e2 on e1.id=e2.managerId group by (e2.managerId))
 select name from direct where count>=5;
 
---b
+--2
+DELIMITER //
+create procedure getNthHighestSalary(IN n INT)
+BEGIN
 SELECT(SELECT DISTINCT salary FROM Employee ORDER BY salary DESC
-LIMIT 1 OFFSET 1 ) AS `getNthHighestSalary(2)`;
+LIMIT 1 OFFSET n ) AS `getNthHighestSalary`;
+END //
+DELIMITER ;
+call getNthHighestSalary(2);
 
---c
+--3
 with id_table as (
 select requester_id as id from RequestAccepted
 UNION ALL
@@ -17,12 +23,12 @@ select accepter_id as id from RequestAccepted)
 select id,count(id) as num from id_table group 
 by id order by count desc LIMIt 1;
 
---d
-select student,
-Case when id%2==0 then id-1
-     else id+1
-     end as id
-from seat order by id;
+--4
+select s1.id,
+case when s1.id%2==0 then (select student from seat_table s2 where s2.id=s1.id-1)
+else coalesce(select student from seat_table s2 where s2.id=s1.id+1,select student from s2 where s2.id=s1.id)
+end as student
+from seat_table s1;
 
 --5
 with c as (
@@ -33,9 +39,9 @@ select customer_id from c where cnt=(select count(product_key) from product);
 --6
 with joined as (
 select u.user_id,u.join_date,o.order_date,o.buyer_id,o.order_date
-from users u join orders o on o.buyer_id=u.user_id and YEAR(o.order_date)=2019 )
-select user_id as buyed _id,count(buyer_id),join_date from joined 
-group by user_id;
+from users u left join orders o on o.buyer_id=u.user_id and YEAR(o.order_date)=2019 )
+select user_id as buyer_id,count(buyer_id),join_date from joined 
+group by user_id,join_date;
 
 ---7
 with acc as(
@@ -44,9 +50,10 @@ where activity='login'
 group by user_id
 )
 select first_date,count(user_id) from acc where
-DATEDIFF('2019-06-30',first_date)<=90 
+first_date >= '2019-04-01' AND first_date <= '2019-06-30'
 group by first_date 
 ;
+
 
 --8
 with maxy as (
@@ -102,4 +109,17 @@ LEFT JOIN approved a
 LEFT JOIN charge ch
     ON c.month = ch.month AND c.country = ch.country;
 
-S
+
+-- 10
+with match_points as (
+    select host_team AS team_id,case WHEN host_goals > guest_goals then 3
+    when host_goals = guest_goals then 1 else 0 end as points from Matches
+    UNION ALL
+    select guest_team AS team_id,case when guest_goals > host_goals then 3 when guest_goals = host_goals THEN 1
+    else 0 end as points from Matches
+)
+
+SELECT t.team_id,t.team_name,COALESCE(SUM(mp.points), 0) AS points from Teams t
+left join match_points mp ON t.team_id = mp.team_id
+GROUP BY t.team_id,t.team_name
+ORDER BY points DESC,t.team_id ASC;
