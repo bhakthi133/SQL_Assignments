@@ -1,0 +1,39 @@
+
+05 SQL Dimensional Report 
+Stack: SQL -- Week 5 skills 
+
+Overview :
+Design and query a dimensional data model. Create the star schema, populate with sample data, and write advanced analytical queries using 
+window functions with frame clauses, recursive CTEs, ROLLUP/CUBE, and EXPLAIN-driven optimization. 
+
+Learning Objectives :
+Design and implement a star schema in SQL 
+Write window functions with ROWS BETWEEN frame clauses 
+Build multi-step CTE chains including recursive CTEs 
+Use ROLLUP and GROUPING SETS for multi-level aggregation 
+Measure and document query performance improvements using EXPLAIN ANALYZE 
+
+What to Build :
+Schema: Create fact_orders and at least 3 dimension tables (dim_customer with SCD Type 2, dim_product, dim_date). 
+Write all CREATE TABLE statements. 
+Sample Data: Insert at least 20 rows into fact_orders spanning 3 months, 5 customers, and 6 products. 
+Query 1 -- Window Functions: RANK(), LAG(), SUM() OVER() with a ROWS BETWEEN frame clause. 
+Query 2 -- CTE Chain: monthly_revenue CTE, mom_growth CTE using LAG, final SELECT with Growth/Decline/Flat label. 
+Add ROLLUP on (category, month). 
+Query 3 -- Recursive CTE: generate a number series. Show how a recursive CTE would traverse a product category hierarchy. 
+Query 4 -- SCD Update: simulate city change, expire old record, insert new version, show all versions. 
+Query 5 -- Optimization: EXPLAIN ANALYZE before and after adding composite index. Capture both outputs. 
+
+Deliverables :
+schema.sql: All CREATE TABLE and INSERT statements 
+queries.sql: All 5 queries with comments and expected output noted 
+explain_output.txt: BEFORE and AFTER EXPLAIN ANALYZE 
+A brief explanation (5-10 lines) of how you chose the indexes 
+
+
+Evaluation Criteria :
+Star schema correctly structured 
+All queries run without error and produce correct results 
+Window frame clauses used correctly 
+ROLLUP produces correct subtotal and grand total rows 
+EXPLAIN shows measurable improvement after indexing

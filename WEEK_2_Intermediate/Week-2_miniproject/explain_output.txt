@@ -1,0 +1,10 @@
+
+Initially, MySQL was using the customer_key index to get the required records and then applying a separate filter on date_key. 
+After that, it was using a temporary table for aggregation.
+
+To improve the query performance, I created a composite index idx_customer_date on both customer_key and date_key.
+
+After creating the index, MySQL started using an index range scan, where both conditions were checked using the same index. 
+The aggregation was also performed using a group aggregate instead of a temporary table.
+
+The execution time was reduced from around 0.326 ms to 0.0958 ms. So, by using the composite index, the query performance improved.
