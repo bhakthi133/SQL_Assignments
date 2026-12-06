@@ -1,0 +1,7 @@
+Answer the following scenario-based data-warehousing questions, explaining your reasoning and justifying your design decisions:
+(1) A retail company's normalized schema is too slow for reporting sales by product category, region, and time period -- how would you denormalize it to improve performance?
+(2) A data warehouse has a customer-orders table -- how would you create a view showing total order value per customer?
+(3) A data warehouse has employee data -- how would you create a stored procedure that calculates each employee's salary history?
+(4) A data warehouse needs to track changes to customer data over time -- how would you implement a Slowly Changing Dimension (SCD) Type 2 for this table?
+(5) A social media company's normalized schema is too slow for a daily-active-users report -- how would you denormalize it to improve performance while still maintaining data integrity?
+Run the provided seed script (week2_assignment_seed.sql, linked in this week's materials) against your own database before attempting these questions -- it creates five independent mini-schemas (q1_ through q5_ prefixed), one per question above.
