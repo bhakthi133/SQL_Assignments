@@ -1,0 +1,50 @@
+# 06
+
+# SQL DE Pipeline: MERGE + Partitioning + COPY + Advanced Indexes
+
+**Stack:** SQL -- Week 6 (DE-focused) skills
+
+## Overview
+
+Simulate a real Data Engineering SQL workflow: MERGE/UPSERT on a dimension table, partition a large orders table by year, bulk-load data 
+using COPY, and compare performance before and after advanced indexes. Mirrors what a Junior DE does when building and optimizing data pipelines.
+
+## Learning Objectives
+
+- Write MERGE and UPSERT statements for incremental data loading.
+- Create partitioned tables and understand partition pruning.
+- Bulk load data efficiently using COPY.
+- Design composite, partial, and covering indexes for specific query patterns.
+- Measure and document performance improvements using EXPLAIN ANALYZE.
+
+## What to Build
+
+37. Create dim_customer with SCD Type 2 columns. Insert 10 sample customers.
+
+38. Write a MERGE statement processing 5 incoming records: 3 updates (city changed with SCD Type 2 logic: expire old, insert new), 
+2 new customers.
+
+39. Create a partitioned orders table using RANGE partitioning on order_date. Create partitions for 2022, 2023, 2024. 
+Insert 30 sample rows.
+
+40. Write and run EXPLAIN ANALYZE on a query filtering by order_date. Show partition pruning is active. Capture the output.
+
+41. Write COPY command to bulk-load orders_2024.csv into the 2024 partition. Include pre-load (disable index, TRUNCATE) and 
+post-load steps (ANALYZE, rebuild index).
+
+42. Create 3 index types: composite on (customer_id, order_date), partial for status='completed', covering for a specific reporting query.
+Run EXPLAIN ANALYZE before and after each.
+
+## Deliverables
+
+- **de_pipeline.sql:** All SQL (schema, MERGE, partitioning, COPY, indexes).
+- **explain_before_after.txt:** EXPLAIN ANALYZE output for at least 2 queries showing improvement.
+- **performance_notes.txt:** 8-10 lines summarising what changed and why.
+
+## Evaluation Criteria
+
+- MERGE/UPSERT logic is correct: SCD Type 2 handled properly.
+- Partitioned table created correctly with 3+ partitions.
+- EXPLAIN confirms partition pruning.
+- All 3 index types are syntactically correct and target the right queries.
+- Performance notes show understanding of WHY each optimization helps.

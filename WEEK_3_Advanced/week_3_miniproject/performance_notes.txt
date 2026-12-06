@@ -1,0 +1,19 @@
+Created a composite index on customer_id and order_date to improve filtering using both columns.
+
+The composite index helps MySQL locate matching customer orders more efficiently.
+
+MySQL does not support PostgreSQL-style partial indexes.
+
+Used a composite index on status and customer_id as an alternative for completed orders.
+
+Created a covering index containing customer_id, order_date, status and amount.
+
+The covering index can reduce extra table lookups because the query columns are available in the index.
+
+Used EXPLAIN ANALYZE to compare query execution plans before and after indexing.
+
+Checked execution time and index usage to understand performance changes.
+
+Indexes can improve read performance, but they also require storage and can increase insert and update costs.
+
+Performance improvements depend on table size, data distribution and the query execution plan.
